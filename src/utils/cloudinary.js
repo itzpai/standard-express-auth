@@ -1,5 +1,6 @@
 import { v2 as cloudinary } from "cloudinary";
 import { configDotenv } from "dotenv";
+import fs from "fs";
 
 configDotenv();
 
@@ -17,9 +18,12 @@ export const uploadFile = async (filePath) => {
     const response = await cloudinary.uploader.upload(filePath, {
       resource_type: "auto",
     });
-    console.log("Uploaded to Cloudinary:", response.url);
+    console.log("Cloudinary response =>", response.url);
+    fs.unlinkSync(filePath)
+    return response.url
   } catch (error) {
     console.error("Error uploading to Cloudinary:", error);
+    fs.unlinkSync(filePath)
     return null;
   }
 };
